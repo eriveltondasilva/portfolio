@@ -76,7 +76,7 @@ export function getPostBySlug(slug: string): Readonly<PostIndex> | null {
   return postsBySlug.get(slug) ?? null;
 }
 
-export function getRecentPosts(limit = 4): ReadonlyArray<PostIndex> {
+export function getRecentPosts(limit = 3): ReadonlyArray<PostIndex> {
   return publishedPosts.slice(0, limit);
 }
 
@@ -107,7 +107,6 @@ export function getRelatedPosts(slug: string, limit = 3): ReadonlyArray<PostInde
     }
   }
 
-  // Ties keep the published order, as the previous stable sort did
   return [...scores]
     .toSorted(([a, scoreA], [b, scoreB]) => {
       return (

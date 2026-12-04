@@ -57,7 +57,7 @@ describe('getPostBySlug', () => {
 
 describe('getRecentPosts', () => {
   it('should return all published posts when under the default limit', () => {
-    expect(slugsOf(getRecentPosts())).toEqual(['newest', 'middle', 'older', 'oldest']);
+    expect(slugsOf(getRecentPosts())).toEqual(['newest', 'middle', 'older']);
   });
 
   it('should respect a custom limit', () => {
