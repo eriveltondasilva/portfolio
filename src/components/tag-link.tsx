@@ -1,46 +1,26 @@
-import { HashIcon } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from 'cn';
 
-import { Icon } from '@/components/icon';
-import { Badge } from '@/components/ui/badge';
 import { hasTagPage } from '@/lib/blog/tags';
+import { tw } from '@/lib/tw';
 
-interface TagProps {
-  tag: string;
-  isLinkable: boolean;
-}
-
-function Tag({ tag, isLinkable }: TagProps) {
-  return (
-    <Badge
-      variant='outline'
-      className={cn(
-        'gap-0 bg-muted px-2.5 py-0.5 text-xs text-muted-foreground',
-        isLinkable &&
-          'transition-colors hover:bg-blue-50 hover:font-medium hover:text-blue-700 dark:hover:bg-blue-900/30 dark:hover:text-blue-300',
-      )}
-    >
-      <Icon iconNode={HashIcon} />
-      {tag}
-    </Badge>
-  );
-}
+const TAG_CLASSES = tw`font-mono text-xs text-muted-foreground`;
 
 interface TagLinkProps {
   tag: string;
 }
 
 export function TagLink({ tag }: TagLinkProps) {
-  const isLinkable = hasTagPage(tag);
-
-  if (!isLinkable) {
-    return <Tag tag={tag} isLinkable={isLinkable} />;
+  if (!hasTagPage(tag)) {
+    return <span className={TAG_CLASSES}>#{tag}</span>;
   }
 
   return (
-    <Link href={`/tags/${tag}`} className='rounded-full'>
-      <Tag tag={tag} isLinkable={isLinkable} />
+    <Link
+      href={`/tags/${tag}`}
+      className={cn(TAG_CLASSES, 'transition-colors hover:text-blue-600 dark:hover:text-blue-400')}
+    >
+      #{tag}
     </Link>
   );
 }

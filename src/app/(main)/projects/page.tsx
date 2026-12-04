@@ -1,7 +1,9 @@
 import { FolderOpenIcon, LayersIcon } from 'lucide-react';
 
+import { ContentList } from '@/components/cards/content-row';
+import { ProjectRow } from '@/components/cards/project-row';
 import { Icon } from '@/components/icon';
-import { ProjectCard } from '@/components/cards/project-card';
+import { SectionHeader } from '@/components/layout/section-header';
 import {
   Empty,
   EmptyDescription,
@@ -47,7 +49,7 @@ export default function ProjectsPage() {
   const hasFeatured = featuredProjects.length > 0;
 
   return (
-    <div className='space-y-6'>
+    <div className='space-y-8'>
       {/* Page title */}
       <h1 className='sr-only'>Projetos</h1>
 
@@ -59,37 +61,31 @@ export default function ProjectsPage() {
 
       {/* Featured projects */}
       {hasFeatured && (
-        <section className='space-y-3'>
-          <h2 className='text-xs font-semibold tracking-widest text-muted-foreground uppercase'>
-            Em destaque
-          </h2>
+        <section>
+          <SectionHeader title='Em destaque' />
 
-          <div className='grid gap-3 sm:grid-cols-2'>
+          <ContentList>
             {featuredProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} headingLevel='h3' />
+              <ProjectRow key={project.slug} project={project} headingLevel='h3' />
             ))}
-          </div>
+          </ContentList>
         </section>
       )}
 
       {/* Others */}
       {otherProjects.length > 0 && (
-        <section className='space-y-3'>
-          {hasFeatured && (
-            <h2 className='text-xs font-semibold tracking-widest text-muted-foreground uppercase'>
-              Outros projetos
-            </h2>
-          )}
+        <section>
+          {hasFeatured && <SectionHeader title='Outros projetos' />}
 
-          <div className='space-y-6'>
+          <ContentList>
             {otherProjects.map((project) => (
-              <ProjectCard
+              <ProjectRow
                 key={project.slug}
                 project={project}
                 headingLevel={hasFeatured ? 'h3' : 'h2'}
               />
             ))}
-          </div>
+          </ContentList>
         </section>
       )}
 

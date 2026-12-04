@@ -1,116 +1,75 @@
-import { ArrowRightIcon, CheckIcon, SparklesIcon } from 'lucide-react';
-import Link from 'next/link';
-
-import { Icon } from '@/components/icon';
-import { PostCard } from '@/components/cards/post-card';
-import { SeriesCard } from '@/components/cards/series-card';
-import { getRecentPosts } from '@/lib/blog/posts';
-import { getInProgressSeries } from '@/lib/blog/series';
-import { getPrimaryAuthor } from '@/lib/blog/authors';
+import { ContentList } from '@/components/cards/content-row';
+import { PostRow } from '@/components/cards/post-row';
+import { SeriesRow } from '@/components/cards/series-row';
 import { JsonLd } from '@/components/json-ld';
+import { SectionHeader } from '@/components/layout/section-header';
+import { getPrimaryAuthor } from '@/lib/blog/authors';
+import { getAllPosts, getRecentPosts } from '@/lib/blog/posts';
+import { getAllSeries, getInProgressSeries } from '@/lib/blog/series';
 import { buildHomeJsonLd } from '@/lib/blog/structured-data';
+import { SITE_NAME } from '@/lib/constants';
 
-import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/', types: { 'application/rss+xml': '/feed.xml' } },
 };
 
-function Code({ children }: { children: ReactNode }) {
-  return (
-    <code className='rounded-sm bg-zinc-200 px-1.5 py-0.5 font-mono text-xs text-zinc-800 dark:bg-zinc-700 dark:text-zinc-200'>
-      {children}
-    </code>
-  );
-}
-
 export default function HomePage() {
   const author = getPrimaryAuthor();
   const recentPosts = getRecentPosts();
   const inProgressSeries = getInProgressSeries();
 
+  const totalPosts = getAllPosts().length;
+  const totalSeries = getAllSeries().length;
+
+  const hasRecentPosts = recentPosts.length > 0;
+
   return (
-    <div className='space-y-10'>
+    <div className='space-y-14'>
       <JsonLd data={buildHomeJsonLd(author)} />
 
-      {/* Hero README block */}
-      <section className='rounded-md border bg-muted/50 p-4 sm:p-6 dark:bg-zinc-800/20'>
-        <div className='mb-3 flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground'>
-          <span className='font-mono'>eriveltondasilva</span>
-          <span aria-hidden='true'>/</span>
-          <span className='font-mono font-semibold text-foreground/80'>README.md</span>
-        </div>
+      <h1 className='sr-only'>{SITE_NAME}</h1>
 
-        <div className='space-y-3'>
-          <h1 className='flex items-start gap-2 text-lg/snug font-bold text-foreground sm:text-xl'>
-            {/* mt-1 centers the 20px icon on the first 28px title line */}
-            <Icon iconNode={SparklesIcon} className='mt-1 size-5 shrink-0 text-emerald-500' />
-            <span className='min-w-0 text-balance'>Olá, mundo! Sou Erivelton</span>
-          </h1>
-
-          <p className='text-sm/relaxed text-muted-foreground'>
-            Desenvolvedor Frontend focado em criar interfaces modernas com <Code>React</Code> e{' '}
-            <Code>Next.js</Code>. Aqui compartilho o que aprendo sobre desenvolvimento web, boas
-            práticas e tecnologias que uso no dia a dia.
-          </p>
-
-          <div className='flex items-start gap-1.5 font-mono text-xs text-muted-foreground'>
-            <Icon iconNode={CheckIcon} className='shrink-0 text-emerald-500' />
-            <span className='min-w-0'>Sempre aprendendo, sempre entregando</span>
-          </div>
-        </div>
-      </section>
-
-      {/* Recent Posts */}
-      {recentPosts.length > 0 && (
+      {/* Recent posts */}
+      {hasRecentPosts && (
         <section>
-          <div className='mb-3 flex items-center justify-between'>
-            <h2 className='text-xs font-semibold tracking-widest text-muted-foreground uppercase'>
-              Posts recentes
-            </h2>
+          <SectionHeader
+            index='01'
+            title='Posts recentes'
+            description='O que saiu nas últimas semanas'
+          />
 
-            <Link
-              href='/blog'
-              className='flex items-center gap-1 text-xs text-blue-600 hover:underline dark:text-blue-400'
-            >
-              Ver todos
-              <Icon iconNode={ArrowRightIcon} className='size-3.5' />
-            </Link>
-          </div>
-
-          {/* Post list */}
-          <div className='grid gap-3 sm:grid-cols-2'>
+          <ContentList
+            moreHref='/blog'
+            moreLabel={totalPosts === 1 ? 'Ver todos os posts' : `Ver todos os ${totalPosts} posts`}
+          >
             {recentPosts.map((post) => (
-              <PostCard key={post.slug} post={post} headingLevel='h3' />
+              <PostRow key={post.slug} post={post} headingLevel='h3' />
             ))}
-          </div>
+          </ContentList>
         </section>
       )}
 
-      {/* In Progress Series */}
+      {/* In progress series */}
       {inProgressSeries.length > 0 && (
-        <section>
-          <div className='mb-3 flex items-center justify-between'>
-            <h2 className='text-xs font-semibold tracking-widest text-muted-foreground uppercase'>
-              Séries em andamento
-            </h2>
+        <section className={hasRecentPosts ? 'pt-4' : undefined}>
+          <SectionHeader
+            index={hasRecentPosts ? '02' : '01'}
+            title='Séries em andamento'
+            description='Para ler em sequência'
+          />
 
-            <Link
-              href='/series'
-              className='flex items-center gap-1 text-xs text-blue-600 hover:underline dark:text-blue-400'
-            >
-              Ver todas
-              <Icon iconNode={ArrowRightIcon} className='size-3.5' />
-            </Link>
-          </div>
-
-          {/* Post list */}
-          <div className='grid gap-3 sm:grid-cols-2'>
+          <ContentList
+            moreHref='/series'
+            moreLabel={
+              totalSeries === 1 ? 'Ver todas as séries' : `Ver todas as ${totalSeries} séries`
+            }
+          >
             {inProgressSeries.map((series) => (
-              <SeriesCard key={series.slug} series={series} headingLevel='h3' />
+              <SeriesRow key={series.slug} series={series} headingLevel='h3' />
             ))}
-          </div>
+          </ContentList>
         </section>
       )}
     </div>

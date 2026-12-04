@@ -2,9 +2,10 @@ import { ArrowLeftIcon, DotIcon, FolderXIcon } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import { ContentList } from '@/components/cards/content-row';
+import { PostRow } from '@/components/cards/post-row';
+import { SeriesStatusBadge } from '@/components/cards/series-status-badge';
 import { Icon } from '@/components/icon';
-import { PostCard } from '@/components/cards/post-card';
-import { SectionSeparator } from '@/components/section-separator';
 import {
   Empty,
   EmptyDescription,
@@ -16,7 +17,6 @@ import { getSeriesPosts } from '@/lib/blog/posts';
 import { getAllSeries, getSeriesBySlug } from '@/lib/blog/series';
 import { OG_LOCALE, SITE_NAME, TWITTER_HANDLE } from '@/lib/constants';
 import { formatDate, formatReadingTime } from '@/lib/format';
-import { SeriesStatusBadge } from '@/components/cards/series-status-badge';
 
 import type { Metadata } from 'next';
 
@@ -77,7 +77,7 @@ export default async function SeriesDetailPage({ params }: PageProps<'/series/[s
 
       {/* Series header */}
       <header className='@container'>
-        <SeriesStatusBadge status={series.status} size='lg' />
+        <SeriesStatusBadge status={series.status} size='lg' className='mb-2' />
 
         {/* Title */}
         <h1 className='font-mono text-3xl/tight font-bold tracking-tight text-balance text-foreground sm:text-4xl'>
@@ -112,20 +112,13 @@ export default async function SeriesDetailPage({ params }: PageProps<'/series/[s
         </ul>
       </header>
 
-      <SectionSeparator />
-
       {/* Posts list */}
       {hasPosts && (
-        <ol className='space-y-3'>
+        <ContentList>
           {posts.map((post) => (
-            <li key={post.slug} className='flex items-start gap-3'>
-              <span className='mt-5 w-6 shrink-0 text-right font-mono text-sm text-muted-foreground tabular-nums'>
-                {post.order}.
-              </span>
-              <PostCard post={post} className='min-w-0 flex-1' />
-            </li>
+            <PostRow key={post.slug} post={post} order={post.order} />
           ))}
-        </ol>
+        </ContentList>
       )}
 
       {/* Empty state */}

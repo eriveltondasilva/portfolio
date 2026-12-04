@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main className='mx-auto max-w-3xl px-4 py-8 md:px-8'>
+    <main className='mx-auto max-w-3xl px-4 py-10 md:px-8 md:py-12'>
       <article className={PROSE_CLASSES}>
         <Privacy />
       </article>

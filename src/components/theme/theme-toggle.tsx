@@ -11,16 +11,17 @@ const LABEL = 'Alternar tema';
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
+  const handleToggleTheme = () => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
 
   return (
     <Tooltip>
       <TooltipTrigger asChild>
         <Button
           type='button'
-          variant='outline'
+          variant='ghost'
           size='icon-sm'
           aria-label={LABEL}
-          onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
+          onClick={handleToggleTheme}
           className='shrink-0 text-muted-foreground hover:text-foreground'
         >
           <Icon iconNode={SunIcon} className='hidden dark:block' />

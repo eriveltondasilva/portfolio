@@ -1,18 +1,13 @@
-import { ProfileSidebar } from '@/components/layout/profile-sidebar';
+import { ProfileHeader } from '@/components/layout/profile-header';
 import { TabsNav } from '@/components/layout/tabs-nav';
 
-export default function HomeLayout({ children }: LayoutProps<'/'>) {
+export default function MainLayout({ children }: LayoutProps<'/'>) {
   return (
-    <div className='mx-auto max-w-7xl px-4 py-8 md:px-8 lg:px-12'>
-      <div className='flex flex-col gap-8 md:flex-row md:items-start md:gap-10 lg:gap-14'>
-        <ProfileSidebar />
+    <div className='mx-auto max-w-3xl px-4 py-10 md:px-8 md:py-12'>
+      <ProfileHeader />
+      <TabsNav />
 
-        <main className='min-w-0 flex-1'>
-          <TabsNav />
-
-          <div className='py-6'>{children}</div>
-        </main>
-      </div>
+      <main className='pt-8'>{children}</main>
     </div>
   );
 }

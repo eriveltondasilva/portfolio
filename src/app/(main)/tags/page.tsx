@@ -1,6 +1,7 @@
 import { HashIcon, LayersIcon } from 'lucide-react';
 import Link from 'next/link';
 
+import { ContentList } from '@/components/cards/content-row';
 import { Icon } from '@/components/icon';
 import {
   Empty,
@@ -58,24 +59,26 @@ export default function TagsPage() {
         </div>
       )}
 
-      {/* Tags grid */}
+      {/* Tags list */}
       {hasTags && (
-        <div className='flex flex-wrap gap-2'>
+        <ContentList>
           {tagsWithCount.map(({ tag, count }) => (
-            <Link
-              key={tag}
-              href={`/tags/${tag}`}
-              className='group flex items-center gap-2 rounded-full border bg-muted px-4 py-2 text-sm transition-colors hover:border-blue-300 hover:bg-blue-50 dark:hover:border-blue-700 dark:hover:bg-blue-900/20'
-            >
-              <span className='font-medium text-foreground/80 group-hover:text-blue-700 dark:group-hover:text-blue-300'>
-                {tag}
-              </span>
-              <span className='rounded-full bg-zinc-200 px-1.5 py-0.5 text-xs font-medium text-muted-foreground group-hover:bg-blue-100 group-hover:text-blue-700 dark:bg-zinc-700 dark:group-hover:bg-blue-900/50 dark:group-hover:text-blue-300'>
-                {count}
-              </span>
-            </Link>
+            <li key={tag}>
+              <Link
+                href={`/tags/${tag}`}
+                className='group flex items-center justify-between gap-4 py-3.5'
+              >
+                <span className='font-mono text-sm text-foreground transition-colors group-hover:text-blue-600 dark:group-hover:text-blue-400'>
+                  #{tag}
+                </span>
+
+                <span className='font-mono text-xs text-muted-foreground tabular-nums'>
+                  {count} {count === 1 ? 'post' : 'posts'}
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ContentList>
       )}
 
       {/* Empty state */}

@@ -1,7 +1,8 @@
 import { FolderXIcon, LayersIcon } from 'lucide-react';
 
+import { ContentList } from '@/components/cards/content-row';
+import { SeriesRow } from '@/components/cards/series-row';
 import { Icon } from '@/components/icon';
-import { SeriesCard } from '@/components/cards/series-card';
 import {
   Empty,
   EmptyDescription,
@@ -60,11 +61,11 @@ export default function SeriesPage() {
 
       {/* Series */}
       {hasSeries && (
-        <div className='space-y-6'>
+        <ContentList>
           {series.map((item) => (
-            <SeriesCard key={item.slug} series={item} showStatusBadge />
+            <SeriesRow key={item.slug} series={item} />
           ))}
-        </div>
+        </ContentList>
       )}
 
       {/* Empty state */}

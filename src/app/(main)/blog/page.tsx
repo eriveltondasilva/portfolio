@@ -1,7 +1,8 @@
 import { FileXIcon, LayersIcon, RssIcon } from 'lucide-react';
 
+import { ContentList } from '@/components/cards/content-row';
+import { PostRow } from '@/components/cards/post-row';
 import { Icon } from '@/components/icon';
-import { PostCard } from '@/components/cards/post-card';
 import {
   Empty,
   EmptyDescription,
@@ -69,11 +70,13 @@ export default function BlogPage() {
       </div>
 
       {/* Posts list */}
-      <div className='space-y-6'>
-        {posts.map((post) => (
-          <PostCard key={post.slug} post={post} />
-        ))}
-      </div>
+      {postCount > 0 && (
+        <ContentList>
+          {posts.map((post) => (
+            <PostRow key={post.slug} post={post} />
+          ))}
+        </ContentList>
+      )}
 
       {postCount === 0 && (
         <Empty>

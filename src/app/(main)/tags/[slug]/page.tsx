@@ -1,8 +1,9 @@
 import { ArrowLeftIcon, HashIcon, LayersIcon } from 'lucide-react';
 import Link from 'next/link';
 
+import { ContentList } from '@/components/cards/content-row';
+import { PostRow } from '@/components/cards/post-row';
 import { Icon } from '@/components/icon';
-import { PostCard } from '@/components/cards/post-card';
 import { getPostsByTag } from '@/lib/blog/posts';
 import { getAllTags } from '@/lib/blog/tags';
 import { OG_LOCALE, SITE_NAME, TWITTER_HANDLE } from '@/lib/constants';
@@ -76,11 +77,11 @@ export default async function TagPage({ params }: PageProps<'/tags/[slug]'>) {
       </header>
 
       {/* Posts list */}
-      <div className='space-y-3'>
+      <ContentList>
         {posts.map((post) => (
-          <PostCard key={post.slug} post={post} />
+          <PostRow key={post.slug} post={post} />
         ))}
-      </div>
+      </ContentList>
     </div>
   );
 }

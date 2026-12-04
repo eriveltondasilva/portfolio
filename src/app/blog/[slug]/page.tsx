@@ -99,7 +99,7 @@ export default async function PostPage({ params }: PageProps<'/blog/[slug]'>) {
   const editUrl = `${GITHUB_REPO}/edit/main/content/posts/${meta.folder}/index.mdx`;
 
   return (
-    <main className='mx-auto max-w-3xl px-4 py-8 md:px-8'>
+    <main className='mx-auto max-w-3xl px-4 py-10 md:px-8 md:py-12'>
       <JsonLd data={buildPostJsonLd(meta, authors)} />
       <ReadingProgress />
       <BackToTop />

@@ -29,13 +29,13 @@ export function SearchDialog() {
         onPointerEnter={preloadSearchIndex}
         onFocus={preloadSearchIndex}
         aria-keyshortcuts='Control+K Meta+K'
-        className='flex h-8 shrink-0 items-center gap-2 rounded-md border bg-muted/50 px-2 text-sm text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground xl:pr-1.5 xl:pl-3'
+        className='flex h-8 shrink-0 items-center gap-2 rounded-md px-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:pr-1.5 md:pl-3'
       >
         <Icon iconNode={SearchIcon} />
 
-        <span className='max-xl:sr-only'>Buscar posts</span>
+        <span className='max-md:sr-only'>Buscar</span>
 
-        <kbd className='rounded-sm border bg-background px-1.5 py-0.5 font-mono text-2xs text-muted-foreground max-xl:hidden pointer-coarse:hidden'>
+        <kbd className='rounded-sm border bg-background px-1.5 py-0.5 font-mono text-2xs text-muted-foreground max-md:hidden pointer-coarse:hidden'>
           {isMac ? '⌘K' : 'Ctrl+K'}
         </kbd>
       </button>
