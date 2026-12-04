@@ -24,19 +24,19 @@ type Tab = {
   icon: LucideIcon;
 };
 
-const tabs = [
+const tabs: ReadonlyArray<Tab> = [
   { label: 'Home', href: '/', icon: LayoutGridIcon },
   { label: 'Blog', href: '/blog', icon: FileTextIcon },
   { label: 'Séries', href: '/series', icon: FolderBookmarkIcon },
   { label: 'Projetos', href: '/projects', icon: FolderGit2Icon },
   { label: 'Tags', href: '/tags', icon: HashIcon },
-] as const satisfies ReadonlyArray<Tab>;
+] as const;
 
 export function TabsNav() {
   const pathname = usePathname();
 
   return (
-    <nav className='flex items-center gap-3 border-b' aria-label='Navegação principal'>
+    <nav className='flex items-center gap-2 border-b' aria-label='Navegação principal'>
       <div className='-mb-px flex min-w-0 flex-1 overflow-x-auto'>
         {tabs.map(({ label, href, icon }) => {
           const isActive = pathname === href || pathname.startsWith(`${href}/`);
@@ -47,7 +47,7 @@ export function TabsNav() {
               href={href}
               aria-current={isActive ? 'page' : undefined}
               className={cn(
-                'flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-medium whitespace-nowrap transition-colors',
+                'flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-medium whitespace-nowrap transition-colors first:pl-0',
                 isActive ?
                   'border-orange-500 text-foreground dark:border-orange-400'
                 : 'border-transparent text-muted-foreground hover:border-border-strong hover:text-foreground',
