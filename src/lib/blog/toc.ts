@@ -1,7 +1,7 @@
 import type { TocItem } from '@/types';
 import type { Toc } from '@stefanprobst/rehype-extract-toc';
 
-// # The post title is the page <h1>, so the index starts at h2
+// ! The post title is the page <h1>, so the index starts at h2
 const MIN_DEPTH = 2;
 const MAX_DEPTH = 3;
 
