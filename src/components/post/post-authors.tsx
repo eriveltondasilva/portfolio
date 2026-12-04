@@ -4,7 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
 import {
-  createListFormatter,
+  getListFormatter,
   getGitHubAvatarUrl,
   getNameInitials,
   getUrlPathname,
@@ -108,7 +108,7 @@ interface PostAuthorsProps {
 export function PostAuthors({ authors }: PostAuthorsProps) {
   const authorsBySlug = new Map(authors.map((author) => [author.slug, author]));
 
-  const parts = createListFormatter().formatToParts(authors.map((author) => author.slug));
+  const parts = getListFormatter().formatToParts(authors.map((author) => author.slug));
 
   const authorNames = parts.map(({ type, value }, index) => {
     if (type === 'element') {

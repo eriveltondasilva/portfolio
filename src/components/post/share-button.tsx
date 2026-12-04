@@ -49,7 +49,7 @@ export function ShareButton({ title, url }: Props) {
       <Tooltip>
         <TooltipTrigger asChild>
           <Button
-            variant='outline'
+            variant='ghost'
             size='icon-sm'
             onClick={handleShare}
             aria-label={label}
