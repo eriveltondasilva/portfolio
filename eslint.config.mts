@@ -14,7 +14,7 @@ const eslintConfig = defineConfig([
   // # Custom rules
   {
     rules: {
-      'no-console': ['warn', { allow: ['info', 'warn', 'error'] }],
+      'no-console': ['error', { allow: ['info', 'warn', 'error'] }],
       'react/no-unescaped-entities': 'off',
       eqeqeq: ['error', 'always'],
       '@typescript-eslint/no-explicit-any': 'warn',
