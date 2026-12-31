@@ -57,18 +57,18 @@ A post can be `draft` (hidden), `published`, or `archived` (reachable by URL, bu
 
 ## Scripts
 
-| Command                            | What it does                                                      |
-| ---------------------------------- | ----------------------------------------------------------------- |
-| `bun run dev`                      | Starts the dev server.                                            |
-| `bun run build`                    | Generates the blog and project indexes, then builds the site.     |
-| `bun run generate`                 | Generates every index and the JSON Schemas.                       |
-| `bun run generate:blog`            | Regenerates the posts, authors and series indexes.                |
-| `bun run generate:projects`        | Fetches the projects from GitHub.                                 |
-| `bun run new-post`                 | Scaffolds a new post.                                             |
-| `bun run fix`                      | Lints and formats, fixing what it can.                            |
-| `bun run check`                    | Type-checks, lints and checks formatting without writing to disk. |
-| `bun run lint:check` / `fmt:check` | Lint and format checks that do not write to disk.                 |
-| `bun run knip`                     | Finds unused files, exports and dependencies.                     |
+| Command                     | What it does                                                      |
+| --------------------------- | ----------------------------------------------------------------- |
+| `bun run dev`               | Starts the dev server.                                            |
+| `bun run build`             | Generates the blog and project indexes, then builds the site.     |
+| `bun run generate`          | Generates every index and the JSON Schemas.                       |
+| `bun run generate:blog`     | Regenerates the posts, authors and series indexes.                |
+| `bun run generate:projects` | Fetches the projects from GitHub.                                 |
+| `bun run new-post`          | Scaffolds a new post.                                             |
+| `bun run fix`               | Lints and formats, fixing what it can.                            |
+| `bun run check`             | Type-checks, lints and checks formatting without writing to disk. |
+| `bun run lint` / `fmt`      | Lint and format checks that do not write to disk.                 |
+| `bun run knip`              | Finds unused files, exports and dependencies.                     |
 
 ## Project structure
 
