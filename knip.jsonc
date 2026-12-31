@@ -1,10 +1,13 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": ["src/lib/plugins/rehype-pretty-code.ts"],
+  "ignoreDependencies": [
+    "@typescript/native", // Required by Next.js for TypeScript 7 compatibility.
+  ],
   "ignore": [
     "src/components/ui/**",
     "content/posts/**",
     "scripts/utils/templates/**",
-    "src/lib/utils.ts"
-  ]
+    "src/lib/utils.ts",
+  ],
 }
