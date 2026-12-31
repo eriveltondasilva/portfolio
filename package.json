@@ -17,7 +17,7 @@
   "author": "Erivelton Silva <eriveltondasilva13@gmail.com>",
   "type": "module",
   "scripts": {
-    "prebuild": "bun run generate:blog && bun run generate:projects",
+    "prebuild": "bun run check && bun run generate:blog && bun run generate:projects",
     "predev": "bun run generate:blog",
     "build": "bun run --bun next build",
     "start": "bun run --bun next start",
@@ -84,6 +84,7 @@
     "@types/mdx": "^2.0.14",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@typescript/native": "npm:typescript@7.1.2",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.3",
@@ -96,7 +97,7 @@
     "lint-staged": "^17.7.1",
     "reading-time": "^1.5.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
     "vitest": "^5.1.2",
     "zod": "^4.6.7"
   },
