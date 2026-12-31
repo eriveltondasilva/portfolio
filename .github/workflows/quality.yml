@@ -1,4 +1,4 @@
-name: CI
+name: Quality
 
 on:
   pull_request:
@@ -6,7 +6,7 @@ on:
     branches: [main]
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: quality-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
