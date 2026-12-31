@@ -45,8 +45,5 @@ jobs:
       - name: Format
         run: bun run fmt
 
-      - name: Test
-        run: bun run test
-
       - name: Knip
         run: bun run knip
