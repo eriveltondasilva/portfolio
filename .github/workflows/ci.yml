@@ -40,10 +40,10 @@ jobs:
         run: bun run typecheck
 
       - name: Lint
-        run: bun run lint:check
+        run: bun run lint
 
       - name: Format
-        run: bun run fmt:check
+        run: bun run fmt
 
       - name: Test
         run: bun run test
