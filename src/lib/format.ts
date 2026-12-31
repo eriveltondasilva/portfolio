@@ -1,5 +1,3 @@
-import { Temporal } from 'temporal-polyfill';
-
 import { LOCALE } from '@/lib/constants';
 
 import type { Author } from '@/types';
